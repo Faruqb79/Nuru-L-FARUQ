@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nuru-l-faruq.vercel.app/sitemap.xml
