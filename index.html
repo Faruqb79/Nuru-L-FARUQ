@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="apple-touch-icon" href="./IMG_1921.png">
 <meta name="theme-color" content="#071426">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,6 +23,7 @@ header p { color:#b9c6d5; }
 .quran-verse { border-bottom:1px solid #263d52; padding:15px 0; }
 .ayah-number { color:#d6b66a; font-weight:bold; }
 button { background:#d6b66a; color:#071426; border:none; padding:12px 20px; border-radius:8px; font-weight:bold; cursor:pointer; margin:5px 0; }
+#installBtn { width:100%; font-size:16px; padding:16px; }
 nav { position:fixed; bottom:0; width:100%; background:#102a43; display:flex; justify-content:space-around; padding:15px 5px; border-top:1px solid #34495e; }
 nav button { background:transparent; color:white; padding:5px; font-size:12px; }
 section { display:none; }
@@ -39,6 +40,12 @@ summary { cursor:pointer; color:#f0d58b; padding:6px 0; }
 
 <section id="home" class="active">
 <div class="welcome"><h2>Assalamu Alaikum!</h2><p>Welcome to Nuru-l-Faruq.</p><p>Your companion for spiritual growth and Islamic knowledge.</p></div>
+<div class="card" id="installCard">
+<h3>📲 Install Nuru-l-Faruq App</h3>
+<p>Install it on your phone home screen. It opens like a real app and Qur'an works offline after download.</p>
+<button id="installBtn" onclick="installApp()">📲 Install App</button>
+<p id="installMsg"></p>
+</div>
 <div class="card"><h3>Daily Reminder</h3><p>Indeed, with the remembrance of Allah do hearts find rest.</p><p><b>Qur'an 13:28</b></p></div>
 <div class="card"><h3>Explore Your Companion</h3><p>Read the Qur'an, remember Allah, explore supplications and check prayer times.</p></div>
 </section>
@@ -81,37 +88,30 @@ summary { cursor:pointer; color:#f0d58b; padding:6px 0; }
 <details><summary><b>Timbuktu: A City of Books</b></summary><p>In Mali, Timbuktu had over 700,000 manuscripts on astronomy, medicine, law and mathematics. Books were more valuable than gold.</p></details>
 <details><summary><b>Usman dan Fodio</b></summary><p>The Sokoto scholar wrote over 100 books, including on women's education in the 1800s.</p></details>
 <details><summary><b>The First Hijrah was to Africa</b></summary><p>Before Madinah, persecuted Muslims migrated to Abyssinia (Ethiopia) under King Najashi. Islam's first refuge was Africa.</p></details></div>
-
 <div class="card"><h3>👩 Women Scholars in Islam</h3>
 <details><summary><b>Aisha (RA) the Teacher</b></summary><p>She narrated over 2,000 hadith and senior companions consulted her on inheritance law, poetry and medicine.</p></details>
 <details><summary><b>Fatima al-Fihri</b></summary><p>In 859 CE in Morocco, she founded al-Qarawiyyin, recognised as the oldest existing university in the world.</p></details>
 <details><summary><b>Women Hadith Teachers</b></summary><p>For centuries, women in Damascus, Cairo and Madinah gave ijazah to male scholars to teach Sahih al-Bukhari.</p></details></div>
-
 <div class="card"><h3>🔭 Muslim Scientists</h3>
 <details><summary><b>Algebra and Algorithms</b></summary><p>Al-Khwarizmi gave us algebra. His name gave us algorithm, the basis of every app including this one.</p></details>
 <details><summary><b>Optics and the Scientific Method</b></summary><p>Ibn al-Haytham proved we see by light entering the eye and insisted on experiments to test ideas.</p></details>
 <details><summary><b>Hospitals</b></summary><p>Muslim bimaristans treated everyone free, separated wards by illness, and kept patient records.</p></details></div>
-
 <div class="card"><h3>📖 Sciences of the Qur'an</h3>
 <details><summary><b>Why surahs are not in revelation order</b></summary><p>The first revealed was Al-'Alaq (96), but the mushaf begins with Al-Fatihah. The order was taught by the Prophet ﷺ.</p></details>
 <details><summary><b>Makki vs Madani surahs</b></summary><p>Makki surahs focus on tawhid and akhirah. Madani surahs add laws for a community.</p></details>
 <details><summary><b>Asbab an-Nuzul</b></summary><p>The occasion a verse was revealed. Knowing context prevents misusing a verse.</p></details></div>
-
 <div class="card"><h3>🧭 Fiqh People Don't Know</h3>
 <details><summary><b>Why madhhabs differ</b></summary><p>Imams differed on language meaning, which hadith reached them, or how to combine evidences.</p></details>
 <details><summary><b>Urf: Custom in Islamic Law</b></summary><p>Fiqh recognises local custom where it does not contradict Shariah.</p></details>
 <details><summary><b>Maqasid ash-Shariah</b></summary><p>Purposes of the law: protection of religion, life, intellect, family and wealth.</p></details></div>
-
 <div class="card"><h3>💎 Akhlaq and the Heart</h3>
 <details><summary><b>Hasad vs Ghibtah</b></summary><p>Hasad is wishing another loses a blessing, haram. Ghibtah is wishing the same without wishing them loss, allowed.</p></details>
 <details><summary><b>The diseases of speech</b></summary><p>Al-Ghazali listed backbiting, tale-carrying, mockery and arguing to win as diseases.</p></details>
 <details><summary><b>Ikhlas in small deeds</b></summary><p>A small hidden deed can outweigh a large public one.</p></details></div>
-
 <div class="card"><h3>🕌 Seerah: Less Known Moments</h3>
 <details><summary><b>The Prophet ﷺ and contracts</b></summary><p>He was known as Al-Amin, the trustworthy, even by those opposing his message.</p></details>
 <details><summary><b>Umm Ma'bad's tent</b></summary><p>During Hijrah, her description of the Prophet ﷺ is one of the best we have.</p></details>
 <details><summary><b>The Year of Sorrow</b></summary><p>Khadijah (RA) and Abu Talib died in the same year, then Taif rejected him.</p></details></div>
-
 <div class="card"><h3>🤲 99 Names: Deeper Meanings</h3>
 <details><summary><b>Al-Latif</b></summary><p>The Subtly Kind: Allah arranges good through means you do not notice.</p></details>
 <details><summary><b>Al-Jabbar</b></summary><p>The One who mends what is broken, like setting a broken bone.</p></details>
@@ -130,6 +130,23 @@ summary { cursor:pointer; color:#f0d58b; padding:6px 0; }
 
 <script>
 if ("serviceWorker" in navigator) { window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(e=>console.log(e))); }
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+window.addEventListener('appinstalled',()=>{document.getElementById('installCard').style.display='none';});
+if(window.matchMedia('(display-mode: standalone)').matches){document.getElementById('installCard').style.display='none';}
+async function installApp(){
+const msg=document.getElementById('installMsg');
+if(deferredPrompt){
+deferredPrompt.prompt();
+const choice=await deferredPrompt.userChoice;
+msg.innerText=choice.outcome==='accepted'?'Installing Nuru-l-Faruq... Check your home screen for the logo.':'Installation cancelled. You can tap Install again anytime.';
+deferredPrompt=null;
+}else if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
+msg.innerHTML='On iPhone: tap <b>Share</b> button, then <b>Add to Home Screen</b>, then <b>Add</b>. Your logo will appear.';
+}else{
+msg.innerHTML='In Chrome: tap <b>3 dots ⋮</b> top right, then <b>Install app</b> or <b>Add to Home screen</b>.';
+}
+}
 function show(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
 let count=0;
 function increment(){count++;document.getElementById('count').innerText=count;}
