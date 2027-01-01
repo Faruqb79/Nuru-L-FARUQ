@@ -309,5 +309,16 @@ const rabbana=[
 ];
 document.getElementById('rabbanaList').innerHTML=rabbana.map((d,i)=>`<div class="card"><h3>${i+1}. Rabbana ${i+1} <small>(Qur'an ${d[0]})</small></h3><p class="arabic">${d[1]}</p><p class="transliteration">${d[2]}</p><p>${d[3]}</p></div>`).join('');
 </script>
+ <script>
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+window.addEventListener('appinstalled', function() {
+  window.va('pageview', { path: '/installed' });
+});
+if (/iphone|ipad|ipod/i.test(navigator.userAgent) && window.matchMedia('(display-mode: standalone)').matches && !localStorage.getItem('countedInstall')) {
+  localStorage.setItem('countedInstall', '1');
+  window.va('pageview', { path: '/installed-iphone' });
+}
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
