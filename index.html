@@ -8,7 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nuru-l-Faruq</title>
 <style>
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 body { margin:0; font-family:Arial,sans-serif; background:#071426; color:white; }
 header { padding:25px 20px; background:#102a43; text-align:center; }
 header h1 { color:#d6b66a; margin-bottom:5px; }
@@ -29,22 +29,16 @@ section { display:none; }
 section.active { display:block; }
 #count { font-size:55px; text-align:center; color:#e5c779; margin:20px; }
 input, select { padding:12px; width:100%; margin:10px 0; border-radius:7px; border:none; }
+details { margin:12px 0; border-bottom:1px solid #263d52; padding-bottom:10px; }
+summary { cursor:pointer; color:#f0d58b; padding:6px 0; }
 </style>
 </head>
 <body>
-<header>
-<h1>Nuru-l-Faruq</h1>
-<p>نُورُ الْفَارُوق</p>
-<p>Your Islamic Companion</p>
-</header>
-
+<header><h1>Nuru-l-Faruq</h1><p>نُورُ الْفَارُوق</p><p>Your Islamic Companion</p></header>
 <div class="container">
+
 <section id="home" class="active">
-<div class="welcome">
-<h2>Assalamu Alaikum!</h2>
-<p>Welcome to Nuru-l-Faruq.</p>
-<p>Your companion for spiritual growth and Islamic knowledge.</p>
-</div>
+<div class="welcome"><h2>Assalamu Alaikum!</h2><p>Welcome to Nuru-l-Faruq.</p><p>Your companion for spiritual growth and Islamic knowledge.</p></div>
 <div class="card"><h3>Daily Reminder</h3><p>Indeed, with the remembrance of Allah do hearts find rest.</p><p><b>Qur'an 13:28</b></p></div>
 <div class="card"><h3>Explore Your Companion</h3><p>Read the Qur'an, remember Allah, explore supplications and check prayer times.</p></div>
 </section>
@@ -55,10 +49,11 @@ input, select { padding:12px; width:100%; margin:10px 0; border-radius:7px; bord
 <h3>All 114 Surahs - Offline</h3>
 <p id="offlineStatus">Checking offline Qur'an...</p>
 <button id="downloadBtn" onclick="downloadQuran()">⬇️ Download Qur'an for Offline</button>
+<input id="surahSearch" placeholder="Search surah e.g. Yasin, Baqarah or 36" oninput="filterSurahs()">
+<div id="searchResults"></div>
 <select id="surahSelect" onchange="loadSurah(this.value)"></select>
-<input id="surahSearch" placeholder="Search surah e.g. Yasin or 36" oninput="filterSurahs()">
 </div>
-<div class="card" id="surahContent"><h3>Download once, then read offline</h3><p>Tap the download button above with internet. After that all 114 surahs will open without internet.</p></div>
+<div class="card" id="surahContent"><h3>Download once, then read offline</h3><p>Tap download above with internet. After that all 114 surahs open without internet.</p></div>
 </section>
 
 <section id="duas">
@@ -69,13 +64,10 @@ input, select { padding:12px; width:100%; margin:10px 0; border-radius:7px; bord
 
 <section id="prayer">
 <h2>🕌 Prayer Times</h2>
-<div class="card">
-<h3>Find Your Prayer Times</h3>
+<div class="card"><h3>Find Your Prayer Times</h3>
 <input id="city" placeholder="Enter city e.g. Lagos" value="Lagos">
 <input id="country" placeholder="Enter country" value="Nigeria">
-<button onclick="getPrayerTimes()">Get Prayer Times</button>
-<div id="times"></div>
-</div>
+<button onclick="getPrayerTimes()">Get Prayer Times</button><div id="times"></div></div>
 </section>
 
 <section id="tasbih">
@@ -84,9 +76,46 @@ input, select { padding:12px; width:100%; margin:10px 0; border-radius:7px; bord
 </section>
 
 <section id="knowledge">
-<h2>📚 Islamic Knowledge</h2>
-<div class="card"><h3>What is Islam?</h3><p>Islam is submission to Allah through faith, worship and obedience to His guidance.</p></div>
-<div class="card"><h3>The Five Pillars of Islam</h3><p>1. Shahadah</p><p>2. Salah</p><p>3. Zakah</p><p>4. Sawm</p><p>5. Hajj</p></div>
+<h2>📚 Islamic Knowledge</h2><p>Tap any topic to open it.</p>
+<div class="card"><h3>🌍 Islam in Africa</h3>
+<details><summary><b>Timbuktu: A City of Books</b></summary><p>In Mali, Timbuktu had over 700,000 manuscripts on astronomy, medicine, law and mathematics. Books were more valuable than gold.</p></details>
+<details><summary><b>Usman dan Fodio</b></summary><p>The Sokoto scholar wrote over 100 books, including on women's education in the 1800s.</p></details>
+<details><summary><b>The First Hijrah was to Africa</b></summary><p>Before Madinah, persecuted Muslims migrated to Abyssinia (Ethiopia) under King Najashi. Islam's first refuge was Africa.</p></details></div>
+
+<div class="card"><h3>👩 Women Scholars in Islam</h3>
+<details><summary><b>Aisha (RA) the Teacher</b></summary><p>She narrated over 2,000 hadith and senior companions consulted her on inheritance law, poetry and medicine.</p></details>
+<details><summary><b>Fatima al-Fihri</b></summary><p>In 859 CE in Morocco, she founded al-Qarawiyyin, recognised as the oldest existing university in the world.</p></details>
+<details><summary><b>Women Hadith Teachers</b></summary><p>For centuries, women in Damascus, Cairo and Madinah gave ijazah to male scholars to teach Sahih al-Bukhari.</p></details></div>
+
+<div class="card"><h3>🔭 Muslim Scientists</h3>
+<details><summary><b>Algebra and Algorithms</b></summary><p>Al-Khwarizmi gave us algebra. His name gave us algorithm, the basis of every app including this one.</p></details>
+<details><summary><b>Optics and the Scientific Method</b></summary><p>Ibn al-Haytham proved we see by light entering the eye and insisted on experiments to test ideas.</p></details>
+<details><summary><b>Hospitals</b></summary><p>Muslim bimaristans treated everyone free, separated wards by illness, and kept patient records.</p></details></div>
+
+<div class="card"><h3>📖 Sciences of the Qur'an</h3>
+<details><summary><b>Why surahs are not in revelation order</b></summary><p>The first revealed was Al-'Alaq (96), but the mushaf begins with Al-Fatihah. The order was taught by the Prophet ﷺ.</p></details>
+<details><summary><b>Makki vs Madani surahs</b></summary><p>Makki surahs focus on tawhid and akhirah. Madani surahs add laws for a community.</p></details>
+<details><summary><b>Asbab an-Nuzul</b></summary><p>The occasion a verse was revealed. Knowing context prevents misusing a verse.</p></details></div>
+
+<div class="card"><h3>🧭 Fiqh People Don't Know</h3>
+<details><summary><b>Why madhhabs differ</b></summary><p>Imams differed on language meaning, which hadith reached them, or how to combine evidences.</p></details>
+<details><summary><b>Urf: Custom in Islamic Law</b></summary><p>Fiqh recognises local custom where it does not contradict Shariah.</p></details>
+<details><summary><b>Maqasid ash-Shariah</b></summary><p>Purposes of the law: protection of religion, life, intellect, family and wealth.</p></details></div>
+
+<div class="card"><h3>💎 Akhlaq and the Heart</h3>
+<details><summary><b>Hasad vs Ghibtah</b></summary><p>Hasad is wishing another loses a blessing, haram. Ghibtah is wishing the same without wishing them loss, allowed.</p></details>
+<details><summary><b>The diseases of speech</b></summary><p>Al-Ghazali listed backbiting, tale-carrying, mockery and arguing to win as diseases.</p></details>
+<details><summary><b>Ikhlas in small deeds</b></summary><p>A small hidden deed can outweigh a large public one.</p></details></div>
+
+<div class="card"><h3>🕌 Seerah: Less Known Moments</h3>
+<details><summary><b>The Prophet ﷺ and contracts</b></summary><p>He was known as Al-Amin, the trustworthy, even by those opposing his message.</p></details>
+<details><summary><b>Umm Ma'bad's tent</b></summary><p>During Hijrah, her description of the Prophet ﷺ is one of the best we have.</p></details>
+<details><summary><b>The Year of Sorrow</b></summary><p>Khadijah (RA) and Abu Talib died in the same year, then Taif rejected him.</p></details></div>
+
+<div class="card"><h3>🤲 99 Names: Deeper Meanings</h3>
+<details><summary><b>Al-Latif</b></summary><p>The Subtly Kind: Allah arranges good through means you do not notice.</p></details>
+<details><summary><b>Al-Jabbar</b></summary><p>The One who mends what is broken, like setting a broken bone.</p></details>
+<details><summary><b>As-Samad</b></summary><p>The Eternal Refuge everyone needs, who needs no one.</p></details></div>
 </section>
 </div>
 
@@ -100,104 +129,64 @@ input, select { padding:12px; width:100%; margin:10px 0; border-radius:7px; bord
 </nav>
 
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(e=>console.log(e)));
-}
-function show(id){ document.querySelectorAll('section').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); window.scrollTo(0,0); }
+if ("serviceWorker" in navigator) { window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(e=>console.log(e))); }
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
 let count=0;
-function increment(){ count++; document.getElementById('count').innerText=count; }
-function reset(){ count=0; document.getElementById('count').innerText=count; }
-
-// Offline Qur'an storage
+function increment(){count++;document.getElementById('count').innerText=count;}
+function reset(){count=0;document.getElementById('count').innerText=count;}
 let quranData=null;
-function openDB(){
-  return new Promise((resolve,reject)=>{
-    const req=indexedDB.open("NuruQuranDB",1);
-    req.onupgradeneeded=()=>req.result.createObjectStore("quran");
-    req.onsuccess=()=>resolve(req.result);
-    req.onerror=()=>reject(req.error);
-  });
-}
-async function saveQuran(data){
-  const db=await openDB();
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction("quran","readwrite");
-    tx.objectStore("quran").put(data,"fullQuran");
-    tx.oncomplete=resolve; tx.onerror=()=>reject(tx.error);
-  });
-}
-async function getSavedQuran(){
-  const db=await openDB();
-  return new Promise((resolve,reject)=>{
-    const req=db.transaction("quran").objectStore("quran").get("fullQuran");
-    req.onsuccess=()=>resolve(req.result||null);
-    req.onerror=()=>reject(req.error);
-  });
-}
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open("NuruQuranDB",1);r.onupgradeneeded=()=>r.result.createObjectStore("quran");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function saveQuran(d){const db=await openDB();return new Promise((res,rej)=>{const tx=db.transaction("quran","readwrite");tx.objectStore("quran").put(d,"fullQuran");tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}
+async function getSavedQuran(){const db=await openDB();return new Promise((res,rej)=>{const r=db.transaction("quran").objectStore("quran").get("fullQuran");r.onsuccess=()=>res(r.result||null);r.onerror=()=>rej(r.error);});}
 async function downloadQuran(){
-  const status=document.getElementById('offlineStatus');
-  const btn=document.getElementById('downloadBtn');
-  btn.disabled=true;
-  try{
-    status.innerText="Downloading Arabic... 1/3";
-    const arabic=await (await fetch('https://api.alquran.cloud/v1/quran/quran-uthmani')).json();
-    status.innerText="Downloading transliteration... 2/3";
-    const translit=await (await fetch('https://api.alquran.cloud/v1/quran/en.transliteration')).json();
-    status.innerText="Downloading translation... 3/3";
-    const english=await (await fetch('https://api.alquran.cloud/v1/quran/en.sahih')).json();
-    quranData={arabic:arabic.data.surahs, translit:translit.data.surahs, english:english.data.surahs};
-    await saveQuran(quranData);
-    status.innerText="✅ Qur'an saved. All 114 surahs now work offline.";
-    btn.innerText="✅ Downloaded for Offline";
-    renderSurahOptions(quranData.arabic);
-    document.getElementById('surahSelect').value=1;
-    loadSurah(1);
-  }catch(e){
-    status.innerText="Download failed. Check internet and try again.";
-    btn.disabled=false;
-  }
+const status=document.getElementById('offlineStatus'),btn=document.getElementById('downloadBtn');btn.disabled=true;
+try{
+status.innerText="Downloading Arabic... 1/3";
+const arabic=await(await fetch('https://api.alquran.cloud/v1/quran/quran-uthmani')).json();
+status.innerText="Downloading transliteration... 2/3";
+const translit=await(await fetch('https://api.alquran.cloud/v1/quran/en.transliteration')).json();
+status.innerText="Downloading translation... 3/3";
+const english=await(await fetch('https://api.alquran.cloud/v1/quran/en.sahih')).json();
+quranData={arabic:arabic.data.surahs,translit:translit.data.surahs,english:english.data.surahs};
+await saveQuran(quranData);
+status.innerText="✅ Qur'an saved. All 114 surahs now work offline.";
+btn.innerText="✅ Downloaded for Offline";
+renderSurahOptions(quranData.arabic);document.getElementById('surahSelect').value=1;loadSurah(1);
+}catch(e){status.innerText="Download failed. Check internet and try again.";btn.disabled=false;}
 }
-function renderSurahOptions(list){
-  document.getElementById('surahSelect').innerHTML=list.map(s=>`<option value="${s.number}">${s.number}. ${s.englishName} (${s.name}) - ${s.ayahs.length} ayahs</option>`).join('');
-}
+function renderSurahOptions(list){document.getElementById('surahSelect').innerHTML=list.map(s=>`<option value="${s.number}">${s.number}. ${s.englishName} (${s.name}) - ${s.ayahs.length} ayahs</option>`).join('');}
+function cleanName(t){return t.toLowerCase().replace(/[^a-z0-9]/g,"").replace(/^suratul|^surah|^sura/,"").replace(/^al/,"").replace("yaseen","yasin").replace("yassin","yasin").replace("baqara","baqarah").replace("fatiha","fatihah").replace("kahfi","kahf");}
 function filterSurahs(){
-  if(!quranData) return;
-  const q=document.getElementById('surahSearch').value.toLowerCase();
-  renderSurahOptions(quranData.arabic.filter(s=>s.englishName.toLowerCase().includes(q)||String(s.number)===q));
+const box=document.getElementById('searchResults');
+if(!quranData){box.innerHTML="<p>Download Qur'an first.</p>";return;}
+const q=cleanName(document.getElementById('surahSearch').value);
+if(!q){box.innerHTML="";return;}
+const results=quranData.arabic.filter(s=>cleanName(s.englishName).includes(q)||cleanName(s.englishNameTranslation).includes(q)||String(s.number)===q);
+box.innerHTML=results.length?results.map(s=>`<button style="display:block;width:100%;text-align:left;margin:6px 0" onclick="openSurah(${s.number})">${s.number}. ${s.englishName} (${s.name}) - ${s.ayahs.length} ayahs</button>`).join(''):"<p>No surah found. Try Yasin or 36.</p>";
 }
+function openSurah(n){document.getElementById('searchResults').innerHTML="";document.getElementById('surahSearch').value="";renderSurahOptions(quranData.arabic);document.getElementById('surahSelect').value=n;loadSurah(n);document.getElementById('surahContent').scrollIntoView({behavior:"smooth"});}
 function loadSurah(number){
-  if(!quranData||!number) return;
-  const i=Number(number)-1;
-  const arabic=quranData.arabic[i], translit=quranData.translit[i], english=quranData.english[i];
-  let html=`<h3>${arabic.number}. ${arabic.englishName}</h3><p>${arabic.englishNameTranslation} - ${arabic.revelationType} - ${arabic.ayahs.length} ayahs</p>`;
-  arabic.ayahs.forEach((ayah,j)=>{
-    html+=`<div class="quran-verse"><p class="ayah-number">Ayah ${ayah.numberInSurah}</p><p class="arabic">${ayah.text}</p><p class="transliteration">${translit.ayahs[j].text}</p><p>${english.ayahs[j].text}</p></div>`;
-  });
-  document.getElementById('surahContent').innerHTML=html;
+if(!quranData||!number)return;
+const i=Number(number)-1,arabic=quranData.arabic[i],translit=quranData.translit[i],english=quranData.english[i];
+let html=`<h3>${arabic.number}. ${arabic.englishName}</h3><p>${arabic.englishNameTranslation} - ${arabic.revelationType} - ${arabic.ayahs.length} ayahs</p>`;
+arabic.ayahs.forEach((ayah,j)=>{html+=`<div class="quran-verse"><p class="ayah-number">Ayah ${ayah.numberInSurah}</p><p class="arabic">${ayah.text}</p><p class="transliteration">${translit.ayahs[j].text}</p><p>${english.ayahs[j].text}</p></div>`;});
+document.getElementById('surahContent').innerHTML=html;
 }
 async function initQuran(){
-  quranData=await getSavedQuran();
-  if(quranData){
-    document.getElementById('offlineStatus').innerText="✅ Qur'an saved. All 114 surahs work offline.";
-    document.getElementById('downloadBtn').innerText="✅ Downloaded for Offline";
-    renderSurahOptions(quranData.arabic);
-    document.getElementById('surahSelect').value=1;
-    loadSurah(1);
-  }else{
-    document.getElementById('offlineStatus').innerText="Not downloaded yet. Download once with internet.";
-  }
+quranData=await getSavedQuran();
+if(quranData){document.getElementById('offlineStatus').innerText="✅ Qur'an saved. All 114 surahs work offline.";document.getElementById('downloadBtn').innerText="✅ Downloaded for Offline";renderSurahOptions(quranData.arabic);document.getElementById('surahSelect').value=1;loadSurah(1);}
+else{document.getElementById('offlineStatus').innerText="Not downloaded yet. Download once with internet.";}
 }
 initQuran();
-
 async function getPrayerTimes(){
-  const city=document.getElementById('city').value, country=document.getElementById('country').value, output=document.getElementById('times');
-  output.innerHTML="Loading prayer times...";
-  try{
-    const data=await (await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=2`)).json();
-    if(data.code!==200) throw new Error();
-    const t=data.data.timings;
-    output.innerHTML=`<h3>Today's Prayer Times</h3><p>Fajr: ${t.Fajr}</p><p>Sunrise: ${t.Sunrise}</p><p>Dhuhr: ${t.Dhuhr}</p><p>Asr: ${t.Asr}</p><p>Maghrib: ${t.Maghrib}</p><p>Isha: ${t.Isha}</p>`;
-  }catch{ output.innerHTML="Unable to load prayer times. Please check your connection and location."; }
+const city=document.getElementById('city').value,country=document.getElementById('country').value,output=document.getElementById('times');
+output.innerHTML="Loading prayer times...";
+try{
+const data=await(await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=2`)).json();
+if(data.code!==200)throw new Error();
+const t=data.data.timings;
+output.innerHTML=`<h3>Today's Prayer Times</h3><p>Fajr: ${t.Fajr}</p><p>Sunrise: ${t.Sunrise}</p><p>Dhuhr: ${t.Dhuhr}</p><p>Asr: ${t.Asr}</p><p>Maghrib: ${t.Maghrib}</p><p>Isha: ${t.Isha}</p>`;
+}catch{output.innerHTML="Unable to load prayer times. Please check your connection and location.";}
 }
 </script>
 </body>
