@@ -1,9 +1,11 @@
-const CACHE_NAME = "nuru-l-faruq-v2";
+ const CACHE_NAME = "nuru-l-faruq-v3";
 const FILES_TO_CACHE = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./apple-touch-icon.png"
+  "./IMG_1919.png",
+  "./IMG_1920.png",
+  "./IMG_1921.png"
 ];
 
 self.addEventListener("install", event => {
