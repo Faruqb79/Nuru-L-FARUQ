@@ -21,6 +21,7 @@ header p { color:#b9c6d5; }
 .arabic { font-size:27px; text-align:center; line-height:2; direction:rtl; color:#f0d58b; }
 .transliteration { color:#b9c6d5; font-style:italic; text-align:center; }
 .quran-verse { border-bottom:1px solid #263d52; padding:15px 0; }
+.quran-verse.highlight { background:#173c36; border:2px solid #d6b66a; border-radius:12px; padding:15px; }
 .ayah-number { color:#d6b66a; font-weight:bold; }
 button { background:#d6b66a; color:#071426; border:none; padding:12px 20px; border-radius:8px; font-weight:bold; cursor:pointer; margin:5px 0; }
 #installBtn { width:100%; font-size:16px; padding:16px; }
@@ -56,8 +57,11 @@ summary { cursor:pointer; color:#f0d58b; padding:6px 0; }
 <h3>All 114 Surahs - Offline</h3>
 <p id="offlineStatus">Checking offline Qur'an...</p>
 <button id="downloadBtn" onclick="downloadQuran()">⬇️ Download Qur'an for Offline</button>
-<input id="surahSearch" placeholder="Search surah e.g. Yasin, Baqarah or 36" oninput="filterSurahs()">
+<input id="surahSearch" placeholder="Search surah: يس or Yasin or 36" oninput="filterSurahs()">
 <div id="searchResults"></div>
+<input id="ayahSearch" dir="rtl" style="text-align:right;font-size:18px" placeholder="ابحث عن آية بالعربية: الله لا اله الا هو">
+<button style="width:100%" onclick="searchAyah()">🔍 بحث الآية</button>
+<div id="ayahResults"></div>
 <select id="surahSelect" onchange="loadSurah(this.value)"></select>
 </div>
 <div class="card" id="surahContent"><h3>Download once, then read offline</h3><p>Tap download above with internet. After that all 114 surahs open without internet.</p></div>
@@ -142,7 +146,7 @@ const choice=await deferredPrompt.userChoice;
 msg.innerText=choice.outcome==='accepted'?'Installing Nuru-l-Faruq... Check your home screen for the logo.':'Installation cancelled. You can tap Install again anytime.';
 deferredPrompt=null;
 }else if(/iphone|ipad|ipod/i.test(navigator.userAgent)){
-msg.innerHTML='On iPhone: tap <b>Share</b> button, then <b>Add to Home Screen</b>, then <b>Add</b>. Your logo will appear.';
+msg.innerHTML='On iPhone: tap <b>... > Share</b>, then <b>Add to Home Screen</b>, then <b>Add</b>. Your logo will appear.';
 }else{
 msg.innerHTML='In Chrome: tap <b>3 dots ⋮</b> top right, then <b>Install app</b> or <b>Add to Home screen</b>.';
 }
@@ -172,21 +176,66 @@ renderSurahOptions(quranData.arabic);document.getElementById('surahSelect').valu
 }catch(e){status.innerText="Download failed. Check internet and try again.";btn.disabled=false;}
 }
 function renderSurahOptions(list){document.getElementById('surahSelect').innerHTML=list.map(s=>`<option value="${s.number}">${s.number}. ${s.englishName} (${s.name}) - ${s.ayahs.length} ayahs</option>`).join('');}
+function normalizeArabic(t){
+return (t||"")
+.replace(/[\u064B-\u065F\u0670\u0640]/g,"")
+.replace(/[إأآٱ]/g,"ا")
+.replace(/ى/g,"ي")
+.replace(/ة/g,"ه")
+.replace(/ؤ/g,"و")
+.replace(/ئ/g,"ي")
+.replace(/^سورة\s*/,"")
+.trim();
+}
 function cleanName(t){return t.toLowerCase().replace(/[^a-z0-9]/g,"").replace(/^suratul|^surah|^sura/,"").replace(/^al/,"").replace("yaseen","yasin").replace("yassin","yasin").replace("baqara","baqarah").replace("fatiha","fatihah").replace("kahfi","kahf");}
 function filterSurahs(){
 const box=document.getElementById('searchResults');
 if(!quranData){box.innerHTML="<p>Download Qur'an first.</p>";return;}
-const q=cleanName(document.getElementById('surahSearch').value);
-if(!q){box.innerHTML="";return;}
-const results=quranData.arabic.filter(s=>cleanName(s.englishName).includes(q)||cleanName(s.englishNameTranslation).includes(q)||String(s.number)===q);
-box.innerHTML=results.length?results.map(s=>`<button style="display:block;width:100%;text-align:left;margin:6px 0" onclick="openSurah(${s.number})">${s.number}. ${s.englishName} (${s.name}) - ${s.ayahs.length} ayahs</button>`).join(''):"<p>No surah found. Try Yasin or 36.</p>";
+const raw=document.getElementById('surahSearch').value.trim();
+if(!raw){box.innerHTML="";return;}
+const qEn=cleanName(raw);
+const qAr=normalizeArabic(raw);
+const results=quranData.arabic.filter(s=>
+String(s.number)===raw ||
+(qEn && (cleanName(s.englishName).includes(qEn)||cleanName(s.englishNameTranslation).includes(qEn))) ||
+(qAr && normalizeArabic(s.name).includes(qAr))
+);
+box.innerHTML=results.length?results.map(s=>`<button style="display:block;width:100%;text-align:left;margin:6px 0" onclick="openSurah(${s.number})">${s.number}. ${s.englishName} (${s.name}) - ${s.ayahs.length} ayahs</button>`).join(''):"<p>No surah found. Try يس or Yasin or 36.</p>";
 }
 function openSurah(n){document.getElementById('searchResults').innerHTML="";document.getElementById('surahSearch').value="";renderSurahOptions(quranData.arabic);document.getElementById('surahSelect').value=n;loadSurah(n);document.getElementById('surahContent').scrollIntoView({behavior:"smooth"});}
+function searchAyah(){
+const box=document.getElementById('ayahResults');
+const raw=document.getElementById('ayahSearch').value.trim();
+if(!quranData){box.innerHTML="<p>Download Qur'an first, then ayah search works offline.</p>";return;}
+if(!raw){box.innerHTML="<p dir='rtl'>اكتب جزءا من الآية بالعربية</p>";return;}
+if(!/[\u0600-\u06FF]/.test(raw)){box.innerHTML="<p>Ayah search is Arabic only. اكتب بالعربية</p>";return;}
+const q=normalizeArabic(raw);
+let results=[];
+quranData.arabic.forEach(surah=>{
+surah.ayahs.forEach(ayah=>{
+if(normalizeArabic(ayah.text).includes(q)){
+results.push({surah:surah.number,name:surah.name,englishName:surah.englishName,ayah:ayah.numberInSurah,text:ayah.text});
+}
+});
+});
+if(!results.length){box.innerHTML="<p dir='rtl'>لم توجد آية. جرّب كلمات أخرى</p>";return;}
+box.innerHTML=`<p>${results.length} result(s). Showing first 30:</p>`+results.slice(0,30).map(r=>`<button style="display:block;width:100%;text-align:right;margin:6px 0" dir="rtl" onclick="openAyah(${r.surah},${r.ayah})"><b>${r.name} ${r.surah}:${r.ayah}</b><br><span style="font-size:18px;line-height:1.9">${r.text.slice(0,160)}...</span></button>`).join('');
+}
+function openAyah(surah,ayah){
+document.getElementById('ayahResults').innerHTML="";
+renderSurahOptions(quranData.arabic);
+document.getElementById('surahSelect').value=surah;
+loadSurah(surah);
+setTimeout(()=>{
+const el=document.getElementById(`verse-${surah}-${ayah}`);
+if(el){el.classList.add('highlight');el.scrollIntoView({behavior:"smooth",block:"center"});}
+},100);
+}
 function loadSurah(number){
 if(!quranData||!number)return;
 const i=Number(number)-1,arabic=quranData.arabic[i],translit=quranData.translit[i],english=quranData.english[i];
 let html=`<h3>${arabic.number}. ${arabic.englishName}</h3><p>${arabic.englishNameTranslation} - ${arabic.revelationType} - ${arabic.ayahs.length} ayahs</p>`;
-arabic.ayahs.forEach((ayah,j)=>{html+=`<div class="quran-verse"><p class="ayah-number">Ayah ${ayah.numberInSurah}</p><p class="arabic">${ayah.text}</p><p class="transliteration">${translit.ayahs[j].text}</p><p>${english.ayahs[j].text}</p></div>`;});
+arabic.ayahs.forEach((ayah,j)=>{html+=`<div class="quran-verse" id="verse-${arabic.number}-${ayah.numberInSurah}"><p class="ayah-number">${arabic.number}:${ayah.numberInSurah}</p><p class="arabic">${ayah.text}</p><p class="transliteration">${translit.ayahs[j].text}</p><p>${english.ayahs[j].text}</p></div>`;});
 document.getElementById('surahContent').innerHTML=html;
 }
 async function initQuran(){
