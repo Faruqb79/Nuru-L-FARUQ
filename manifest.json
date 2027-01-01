@@ -1,23 +1,30 @@
-{
+ {
   "name": "Nuru-l-Faruq",
-  "short_name": "Nuru",
-  "description": "Your companion for learning Arabic.",
-  "start_url": "./",
+  "short_name": "Nuru-l-Faruq",
+  "description": "Your Islamic Companion - Qur'an, Du'as, Prayer Times, Tasbih and Knowledge",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#071426",
   "theme_color": "#071426",
-  "orientation": "portrait",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "./IMG_1919.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "./IMG_1920.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./IMG_1921.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
